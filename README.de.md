@@ -3,32 +3,28 @@
 # MiniVibe
 
 <div align="center">
-  <img src="packages/desktop/build/README-images/MiniVibe.png" alt="MiniVibe-Screenshot" width="auto" />
+  <img src="packages/desktop/build/README-images/MiniVibe.png" alt="MiniVibe screenshot" width="auto" />
 </div>
 
 <p align="center">
   <a href="https://deepvibe.eu/minivibe">minivibe.eu</a>
 </p>
 
-MiniVibe ist der **MiniMax-Build** der _Vibe_-Familie — ein Fork von ZCode, der sich auf einen einzigen Anbieter konzentriert: **MiniMax**. Ein Modell, ein Arbeitsbereich, ein Partner — kein Agent.
+MiniVibe ist der **MiniMax-Build** der *Vibe*-Familie — eine unabhängige, lokal-first App, die auf der Open-Source-Engine ZCode (Apache-2.0) basiert und sich auf einen einzigen Anbieter konzentriert: **MiniMax**. Sie begann als Fork von ZCode und hat sich seitdem zu einem eigenen fokussierten Arbeitsbereich entwickelt: ein Modell, ein Arbeitsbereich, ein Partner — kein Agent.
 
-Die _Vibe_-Familie liefert eine fokussierte App pro Anbieter (DeepVibe für DeepSeek, KimiVibe für Kimi, LamaVibe für Ollama, MiniVibe für MiniMax, …), jede mit ihrem eigenen Charakter. Sie existiert **neben** ZCode, nicht an dessen Stelle: ZCode für den Multi-Provider-Workflow, die Vibe-Apps für alle, die ein Modell, einen Arbeitsbereich, einen Partner wollen. Den vollständigen Codebestand findest du im Hauptquellcode-Repository.
+Die *Vibe*-Familie liefert eine fokussierte App pro Anbieter — DeepVibe (DeepSeek), KimiVibe (Kimi), LamaVibe (Ollama), KlausVibe (Claude), MiniVibe (MiniMax) und TwinVibe (Gemini) — jede mit eigener Persona, eigenem Datenverzeichnis, eigener Sitzungsdatenbank und eigenem Workflow. Die Apps existieren **neben** ZCode: ZCode für den Multi-Provider-Workflow, die Vibe-Apps für ein Modell, einen Arbeitsbereich, einen Partner.
+
+## Highlights
+
+- **Eigene Identität und Daten:** separate Persona, eigenes Datenverzeichnis und eigene Sitzungsdatenbank pro Vibe-App — keine geteilten Chats, Aufgaben oder Zugangsdaten mit Schwester-Apps.
+- **Umziehen ohne Verlust der Historie:** einen Arbeitsbereichsordner neu verknüpfen oder eine einzelne Aufgabe zwischen Projekten verschieben; Sitzungen, Aufgaben, Gruppen, Automatisierungen, Archivstatus und Projektgedächtnis bleiben erhalten.
+- **Archivansicht:** Aufgaben archivieren und aus der Archivansicht wiederherstellen.
+- **Automatisierungsfreundlich:** geplante Aufgaben, die ohne Ziel-Thread erstellt wurden, binden sich an ihren ersten Thread und verwenden ihn weiter.
+- **Ausgearbeitete UI:** mitgelieferte Schriftarten Ubuntu, JetBrains Mono, Noto CJK und Noto Color Emoji; Emoji-Auswahl im Composer (`Shift+Alt+E`); sechs UI-Sprachen.
 
 ## Downloads
 
-Installer für macOS, Windows und Linux findest du auf der [Releases-Seite](../../releases); das neueste Release ist immer mit **latest** getaggt:
-
-| Plattform | Dateien |
-| --- | --- |
-| macOS (Apple Silicon) | `MiniVibe-<version>-mac-arm64.dmg` · `MiniVibe-<version>-mac-arm64.zip` |
-| Windows | `MiniVibe-<version>-win-x64.exe` |
-| Linux | `MiniVibe-<version>-linux-x86_64.AppImage` · `MiniVibe-<version>-linux-amd64.deb` · `MiniVibe-<version>-linux-x86_64.rpm` · `MiniVibe-<version>-linux-x64.pkg.tar.zst` |
-
-Jede App der *Vibe*-Familie wird mit der **gleichen Versionsnummer** veröffentlicht (derzeit 1.0.8). Der integrierte Updater prüft das neueste Release dieses Repositorys.
-
-> **macOS (Apple Silicon):** Der Build ist **unsigniert** (kein kostenpflichtiges Apple Developer Program), daher warnt
-> Gatekeeper beim ersten Start. Die App ist ad-hoc signiert — öffne sie einmal über **Rechtsklick → Öffnen** oder führe
-> `xattr -dr com.apple.quarantine "/Applications/MiniVibe.app"` aus.
+Installationsprogramme für macOS, Windows und Linux werden unter [Releases](../../releases) veröffentlicht. Der integrierte Updater prüft dieses Repository.
 
 ## Aus dem Quellcode bauen
 
@@ -42,6 +38,22 @@ pnpm dev:desktop:mini
 ZCODE_MINI_IDENTITY=1 pnpm bundle:desktop -- --os linux --arch x64
 ```
 
+## MiniMax-API-Schlüssel und Endpunkt
+
+MiniMax verwendet je nach Region und Abrechnungsprodukt separate Schlüssel/Endpunkte. Wenn MiniVibe
+`401 invalid api key` meldet, passt der Schlüssel nicht zum ausgewählten Endpunkt:
+
+- **International** (`platform.minimax.io`): `https://api.minimax.io/anthropic` — Standard-
+  MiniMax-Vorlage in MiniVibe. Verwenden Sie hier internationale M-Plan-Schlüssel (`sk-cp…`) oder
+  Pay-as-you-go-Schlüssel (`sk-ap1…`).
+- **China** (`platform.minimaxi.com`): `https://api.minimaxi.com/anthropic` — wählen Sie die
+  China-Vorlage oder setzen Sie diese Base URL in den Anbietereinstellungen.
+- **China M Plan** (`platform.minimax.cn`): `https://api.minimax.cn/anthropic`.
+
+Die Standardvorlage ist die internationale. Vibe-Flavor-Builds verwenden ihre gebündelte
+Anbieterkonfiguration und deaktivieren Remote-Aktualisierungen der integrierten Konfiguration, sodass
+Upstream-Releases diese Endpunkte nicht überschreiben können.
+
 ## Lizenz & Namensnennung
 
-Basiert auf ZCode (Apache-2.0); die Lizenz und die NOTICE bleiben erhalten. MiniVibe ist ein unabhängiges Projekt und steht in keiner Verbindung zu ZCode/Z.ai oder MiniMax. MiniMax ist eine Marke ihres Inhabers; das Logo wird mit Erlaubnis des Betreibers verwendet.
+Basiert auf ZCode (Apache-2.0); Lizenz und NOTICE bleiben erhalten. MiniVibe ist ein unabhängiges Projekt und steht in keiner Verbindung zu ZCode/Z.ai oder MiniMax. MiniMax ist eine Marke ihres Inhabers; das Logo wird mit Erlaubnis des Betreibers verwendet.

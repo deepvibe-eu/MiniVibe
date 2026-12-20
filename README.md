@@ -8,25 +8,21 @@
   <a href="https://deepvibe.eu/minivibe">minivibe.eu</a>
 </p>
 
-MiniVibe is the **MiniMax build** of the _Vibe_ family — a fork of ZCode focused on a single provider: **MiniMax**. One model, one workspace, a partner — not an agent.
+MiniVibe is the **MiniMax build** of the *Vibe* family — an independent, local-first app built on the open-source ZCode engine (Apache-2.0), focused on a single provider: **MiniMax**. It began as a fork of ZCode and has since grown into its own focused workspace: one model, one workspace, a partner — not an agent.
 
-The _Vibe_ family ships one focused app per provider (DeepVibe for DeepSeek, KimiVibe for Kimi, LamaVibe for Ollama, MiniVibe for MiniMax, …), each with its own character. It exists **alongside** ZCode, not instead of it: ZCode for the multi-provider workflow, the Vibe apps for people who want one model, one workspace, one partner. See the main source repository for the full codebase.
+The *Vibe* family ships one focused app per provider — DeepVibe (DeepSeek), KimiVibe (Kimi), LamaVibe (Ollama), KlausVibe (Claude), MiniVibe (MiniMax) and TwinVibe (Gemini) — each with its own persona, data directory, session database and workflow. The apps live **alongside** ZCode: ZCode for the multi-provider workflow, the Vibe apps for one model, one workspace, one partner.
+
+## Highlights
+
+- **Own identity and data:** separate persona, data directory and session database per Vibe app — no shared chats, tasks or credentials with sibling apps.
+- **Move without losing history:** relink a workspace folder or move a single task between projects; sessions, tasks, groups, automations, archive state and project memory stay intact.
+- **Archive view:** archive tasks and restore them from the Archive view.
+- **Automation-friendly:** scheduled tasks created without a target thread bind to their first thread and reuse it.
+- **Polished UI:** bundled Ubuntu, JetBrains Mono, Noto CJK and Noto Color Emoji fonts; composer emoji picker (`Shift+Alt+E`); six UI languages.
 
 ## Downloads
 
-Installers for macOS, Windows and Linux are on the [releases page](../../releases); the newest release is always tagged **latest**:
-
-| Platform | Files |
-| --- | --- |
-| macOS (Apple Silicon) | `MiniVibe-<version>-mac-arm64.dmg` · `MiniVibe-<version>-mac-arm64.zip` |
-| Windows | `MiniVibe-<version>-win-x64.exe` |
-| Linux | `MiniVibe-<version>-linux-x86_64.AppImage` · `MiniVibe-<version>-linux-amd64.deb` · `MiniVibe-<version>-linux-x86_64.rpm` · `MiniVibe-<version>-linux-x64.pkg.tar.zst` |
-
-Every app in the *Vibe* family is released with the **same version number** (currently 1.0.8). The built-in updater checks this repository's latest release.
-
-> **macOS (Apple Silicon):** the build is **unsigned** (no paid Apple Developer Program), so Gatekeeper
-> warns on first launch. The app is ad-hoc signed — open it once via **right-click → Open**, or run
-> `xattr -dr com.apple.quarantine "/Applications/MiniVibe.app"`.
+Installers for macOS, Windows and Linux are published under [Releases](../../releases). The built-in updater checks this repository.
 
 ## Building from source
 
@@ -39,6 +35,22 @@ pnpm dev:desktop:mini
 # package (MiniVibe flavor)
 ZCODE_MINI_IDENTITY=1 pnpm bundle:desktop -- --os linux --arch x64
 ```
+
+## MiniMax API keys and endpoint
+
+MiniMax uses separate keys/endpoints by region and billing product. If MiniVibe reports
+`401 invalid api key`, the key does not match the selected endpoint:
+
+- **International** (`platform.minimax.io`): `https://api.minimax.io/anthropic` — default
+  MiniMax template in MiniVibe. Use international M Plan (`sk-cp…`) or pay-as-you-go
+  (`sk-ap1…`) keys here.
+- **China** (`platform.minimaxi.com`): `https://api.minimaxi.com/anthropic` — select the
+  China template or set this Base URL in the provider settings.
+- **China M Plan** (`platform.minimax.cn`): `https://api.minimax.cn/anthropic`.
+
+The default template is the international one. Vibe flavor builds use their bundled
+provider configuration and disable remote builtin-config refreshes, so upstream releases
+cannot overwrite these endpoints.
 
 ## License & attribution
 
